@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicWave - Community Help Centre & Support Portal</title>
+    <!-- Import Google Fonts for a highly premium modern aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Internal CSS Styling aligned with index.html -->
+    <style>
+        :root {
+            --bg-main: hsl(220, 25%, 7%);
+            --bg-card: hsla(220, 25%, 12%, 0.65);
+            --bg-card-hover: hsla(220, 25%, 16%, 0.8);
+            --border-color: hsla(220, 25%, 25%, 0.4);
+            --border-color-glow: hsla(180, 100%, 50%, 0.4);
+            
+            --accent-cyan: hsl(180, 100%, 45%);
+            --accent-purple: hsl(270, 95%, 68%);
+            --accent-coral: hsl(350, 90%, 60%);
+            --accent-green: hsl(145, 80%, 45%);
+            
+            --text-primary: hsl(210, 20%, 98%);
+            --text-secondary: hsl(210, 14%, 80%);
+            --text-muted: hsl(210, 10%, 60%);
+            
+            --font-heading: 'Outfit', sans-serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --shadow-main: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+            --shadow-glow: 0 0 20px hsla(180, 100%, 45%, 0.15);
+            
+            --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* Global Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-secondary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 20%, hsla(270, 95%, 68%, 0.05) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, hsla(180, 100%, 45%, 0.05) 0%, transparent 40%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Header Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11, 15, 23, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .help-link {
+            border: 1px solid var(--accent-cyan);
+            padding: 0.5rem 1rem !important;
+            border-radius: 50px;
+            color: var(--accent-cyan) !important;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+        }
+
+        .help-link:hover {
+            background-color: var(--accent-cyan);
+            color: var(--bg-main) !important;
+            box-shadow: 0 0 15px hsla(180, 100%, 45%, 0.3);
+        }
+
+        /* Container Utility */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Glassmorphism Section */
+        .glass-section {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow-main);
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            border-radius: 2px;
+        }
+
+        /* Hero Banner Search Design */
+        .search-mockup-wrapper {
+            margin: 1.5rem 0;
+            position: relative;
+            max-width: 600px;
+        }
+
+        .search-mockup {
+            background: hsla(220, 25%, 6%, 0.8);
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            padding: 1rem 1.5rem;
+            color: var(--text-primary);
+            font-size: 1rem;
+            width: 100%;
+            pointer-events: none;
+            box-shadow: var(--shadow-main);
+        }
+
+        .search-mockup::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* Typography & Layout elements */
+        p {
+            margin-bottom: 1.25rem;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, hsla(180, 100%, 45%, 0.15) 0%, hsla(270, 95%, 68%, 0.15) 100%);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            border-left: 3px solid var(--accent-cyan);
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .service-card {
+            background: hsla(220, 25%, 15%, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.75rem;
+            transition: var(--transition-smooth);
+        }
+
+        .service-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-cyan);
+            background: var(--bg-card-hover);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .faq-item {
+            border-bottom: 1px dashed var(--border-color);
+            padding: 1.25rem 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-item h3 {
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+        }
+
+        .faq-answer {
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+        }
+
+        .step-card {
+            background: rgba(11, 15, 23, 0.4);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            transition: var(--transition-smooth);
+        }
+
+        .step-card:hover {
+            border-color: var(--accent-purple);
+            background: rgba(11, 15, 23, 0.6);
+        }
+
+        .step-card h3 {
+            font-size: 1.25rem;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .step-card h3 span {
+            background: var(--accent-purple);
+            color: var(--bg-main);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        ol, ul {
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        code {
+            background-color: hsla(220, 25%, 6%, 0.9);
+            border: 1px solid var(--border-color);
+            color: var(--accent-cyan);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.95rem;
+        }
+
+        pre {
+            background-color: hsla(220, 25%, 5%, 0.9);
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        pre code {
+            border: none;
+            background: none;
+            color: var(--text-primary);
+            padding: 0;
+        }
+
+        .badge-dev {
+            background: hsla(270, 95%, 68%, 0.15);
+            border: 1px solid var(--accent-purple);
+            color: var(--accent-purple);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .badge-resident {
+            background: hsla(180, 100%, 45%, 0.15);
+            border: 1px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(11, 15, 23, 0.95);
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 0;
+            margin-top: 5rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .service-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .container {
+                padding: 1.5rem 1rem;
+            }
+            .glass-section {
+                padding: 1.5rem;
+            }
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HEADER ==================== -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span>Civic</span>Wave Help Centre
+            </a>
+            <!-- Back to portal link -->
+            <a href="index.html" class="help-link">← Return to Portal</a>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="container">
+        
+        <!-- Welcome Hero Banner -->
+        <section class="glass-section" style="background: linear-gradient(135deg, hsl(230, 80%, 12%) 0%, hsl(220, 40%, 8%) 100%);">
+            <span class="badge-resident">Civic Support Hub</span>
+            <h1 class="section-title">How can we help you today?</h1>
+            <p>
+                Welcome to the official <strong>CivicWave Support Centre</strong>. This knowledge hub is managed directly by the city council to help residents register for upcoming community forums, activate offline preferences, request emergency utility support, and check vital neighborhood parameters.
+            </p>
+            <div class="search-mockup-wrapper">
+                <input type="text" class="search-mockup" placeholder="🔍 Search services (e.g. library cards, recycling schedules, parking passes)...">
+            </div>
+        </section>
+
+        <!-- Section 1: Resident Frequently Asked Questions (FAQ) -->
+        <section class="glass-section">
+            <span class="badge-resident">Resident FAQs</span>
+            <h2 class="section-title">Common Portal Support</h2>
+            <p>Find quick answers regarding the web portal services, fees, and location mapping systems.</p>
+            
+            <div class="faq-item">
+                <h3>❓ How do I sign up for community activities?</h3>
+                <p class="faq-answer">
+                    Navigate to the <strong>Event Registration Portal</strong> section on our homepage. Fill out your full name, email, preferred date, and choose an event from the select menu. Click <strong>Submit Registration</strong> to receive your confirmation code instantly.
+                </p>
+            </div>
+
+            <div class="faq-item">
+                <h3>❓ Why does the portal ask to access my location coordinates?</h3>
+                <p class="faq-answer">
+                    The <strong>Find Nearby Events</strong> button utilizes your browser's Geolocation API. By granting temporary permissions, our system queries orbital GPS satellites to print your precise Latitude and Longitude, helping you locate the nearest municipal auditorium, sports fields, or emergency district support shelters.
+                </p>
+            </div>
+
+            <div class="faq-item">
+                <h3>❓ How do offline preferences work?</h3>
+                <p class="faq-answer">
+                    To make return visits easy, selecting an event automatically saves your choice to the browser's <code>localStorage</code>. When you reload the page, our scripts retrieve this key and pre-select the event for you. You can wipe this local data at any time by clicking the <strong>Clear Preferences</strong> button.
+                </p>
+            </div>
+
+            <div class="faq-item">
+                <h3>❓ What is the exit alert during form entries?</h3>
+                <p class="faq-answer">
+                    If you begin filling out fields in the registration form and accidentally try to close or reload your browser window, a security warning event (<code>onbeforeunload</code>) will prompt you to confirm your exit, preventing you from losing unsaved keystrokes.
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 2: Municipal Services Access -->
+        <section class="glass-section">
+            <span class="badge-resident">Council Core Services</span>
+            <h2 class="section-title">Access Basic Council Services</h2>
+            <p>Our district council provides streamlined digital assistance for primary neighborhood resources.</p>
+            
+            <div class="service-grid">
+                
+                <div class="service-card">
+                    <h3>♻️ Waste & Sanitation Services</h3>
+                    <p>Lookup neighborhood garbage pick-up, curbside glass recycling schedules, and schedule bulky furniture removal pickups.</p>
+                    <p><span class="highlight">Update:</span> Weekly organic composting cycles begin on June 5th.</p>
+                </div>
+
+                <div class="service-card">
+                    <h3>📚 Public Library & Wi-Fi Cards</h3>
+                    <p>Apply online for a digital municipal card. Download e-books, stream documentaries, and book collaborative study spaces.</p>
+                    <p><span class="highlight">Access:</span> High-speed Wi-Fi is free for all residents at local libraries.</p>
+                </div>
+
+                <div class="service-card">
+                    <h3>🚗 Parking & Park Permits</h3>
+                    <p>Acquire municipal permits for neighborhood parking zones or reserve public picnic shelters at Central Parklands.</p>
+                </div>
+
+                <div class="service-card">
+                    <h3>🔧 Utility & Streetlight Outage Reporting</h3>
+                    <p>Submit immediate alerts for broken streetlights, water main leaks, sidewalk fractures, or municipal tree trimming needs.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Back to main portal button -->
+        <section class="glass-section" style="border-color: var(--accent-cyan); text-align: center; padding: 2rem;">
+            <p style="margin-bottom: 1.5rem;">Need to return to registrations or coordinate mapping?</p>
+            <a href="index.html" class="help-link">← Return to Main Portal Page</a>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <div class="footer-content">
+            <div class="copyright">
+                &copy; 2026 Civic Wave. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

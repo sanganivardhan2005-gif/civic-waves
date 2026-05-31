@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicWave - Local Community Event Portal</title>
+    <!-- Import Google Fonts for a highly premium modern aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Internal CSS Styling -->
+    <style>
+        /* 
+           CivicWave Design System (Internal CSS)
+           HSL Color Tokens, Glassmorphism, and Fluid Animations.
+        */
+        :root {
+            --bg-main: hsl(220, 25%, 7%);
+            --bg-card: hsla(220, 25%, 12%, 0.65);
+            --bg-card-hover: hsla(220, 25%, 16%, 0.8);
+            --border-color: hsla(220, 25%, 25%, 0.4);
+            --border-color-glow: hsla(180, 100%, 50%, 0.4);
+            
+            --accent-cyan: hsl(180, 100%, 45%);
+            --accent-purple: hsl(270, 95%, 68%);
+            --accent-coral: hsl(350, 90%, 60%);
+            --accent-green: hsl(145, 80%, 45%);
+            
+            --text-primary: hsl(210, 20%, 98%);
+            --text-secondary: hsl(210, 14%, 80%);
+            --text-muted: hsl(210, 10%, 60%);
+            
+            --font-heading: 'Outfit', sans-serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --shadow-main: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+            --shadow-glow: 0 0 20px hsla(180, 100%, 45%, 0.15);
+            
+            --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* Global Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-secondary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 20%, hsla(270, 95%, 68%, 0.05) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, hsla(180, 100%, 45%, 0.05) 0%, transparent 40%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11, 15, 23, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .main-nav {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .main-nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+            position: relative;
+            padding: 0.25rem 0;
+        }
+
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            transition: var(--transition-smooth);
+        }
+
+        .main-nav a:hover {
+            color: var(--text-primary);
+        }
+
+        .main-nav a:hover::after {
+            width: 100%;
+        }
+
+        .help-link {
+            border: 1px solid var(--accent-cyan);
+            padding: 0.5rem 1rem !important;
+            border-radius: 50px;
+            color: var(--accent-cyan) !important;
+            transition: var(--transition-smooth);
+        }
+
+        .help-link::after {
+            display: none !important;
+        }
+
+        .help-link:hover {
+            background-color: var(--accent-cyan);
+            color: var(--bg-main) !important;
+            box-shadow: 0 0 15px hsla(180, 100%, 45%, 0.3);
+        }
+
+        /* Container Utility */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Glassmorphism Section Base */
+        .glass-section {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow-main);
+            transition: var(--transition-smooth);
+        }
+
+        .glass-section:hover {
+            border-color: var(--border-color-glow);
+            box-shadow: var(--shadow-main), var(--shadow-glow);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            border-radius: 2px;
+        }
+
+        /* Welcome Banner - TASK 3 Blue Background via Internal CSS */
+        #welcomeBanner {
+            background: linear-gradient(135deg, hsl(210, 100%, 15%) 0%, hsl(230, 80%, 25%) 100%);
+            border: 1px solid hsla(210, 100%, 55%, 0.3);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #welcomeBanner::before {
+            content: '';
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: radial-gradient(circle, hsla(180, 100%, 50%, 0.15) 0%, transparent 70%);
+            top: -50px;
+            right: -50px;
+            pointer-events: none;
+        }
+
+        #welcomeBanner h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        #welcomeBanner p {
+            font-size: 1.1rem;
+            color: hsl(210, 20%, 90%);
+            max-width: 800px;
+        }
+
+        /* Highlight Class - TASK 3 */
+        .highlight {
+            background: linear-gradient(120deg, hsla(180, 100%, 45%, 0.15) 0%, hsla(270, 95%, 68%, 0.15) 100%);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            border-left: 3px solid var(--accent-cyan);
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* Image Gallery - TASK 4 & 6 */
+        .gallery-container {
+            overflow-x: auto;
+        }
+
+        .gallery-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 1.5rem;
+            margin: -1.5rem;
+        }
+
+        .gallery-table td {
+            width: 33.333%;
+            padding: 0;
+            vertical-align: top;
+        }
+
+        .gallery-item-card {
+            background: hsla(220, 25%, 15%, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-item-card:hover {
+            transform: translateY(-5px);
+            background: var(--bg-card-hover);
+            border-color: var(--accent-purple);
+        }
+
+        .gallery-img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 3px solid rgba(255, 255, 255, 0.05);
+            cursor: zoom-in;
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-img:hover {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 15px hsla(180, 100%, 45%, 0.2);
+        }
+
+        /* Styled Border Class for Gallery Images - TASK 4 */
+        .gallery-border-class {
+            border: 3px double var(--accent-cyan) !important;
+        }
+
+        .event-caption {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-top: 0.75rem;
+        }
+
+        .event-date-tag {
+            font-size: 0.8rem;
+            color: var(--accent-purple);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.25rem;
+            display: block;
+        }
+
+        .gallery-table caption {
+            caption-side: bottom;
+            padding-top: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* Forms Base CSS - TASK 5 & 8 styled via CSS */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        input, select, textarea {
+            background-color: hsla(220, 25%, 8%, 0.8);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.85rem 1rem;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+            width: 100%;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            background-color: hsla(220, 25%, 10%, 0.9);
+            box-shadow: 0 0 10px hsla(180, 100%, 45%, 0.15);
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f2fe' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.2rem;
+            padding-right: 2.5rem;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Button UI */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            border: none;
+            color: var(--bg-main);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 242, 254, 0.4);
+            opacity: 0.95;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: var(--text-secondary);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            grid-column: span 2;
+        }
+
+        /* Validations & Output Components - TASK 5 & 6 */
+        .fee-display {
+            color: var(--accent-cyan);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .char-counter {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            transition: var(--transition-smooth);
+        }
+
+        .char-counter.limit-near {
+            color: var(--accent-coral);
+            font-weight: 600;
+        }
+
+        .validation-error {
+            color: var(--accent-coral);
+            font-size: 0.82rem;
+            margin-top: 0.25rem;
+            display: block;
+        }
+
+        .validation-success {
+            color: var(--accent-green);
+            font-size: 0.82rem;
+            margin-top: 0.25rem;
+            display: block;
+        }
+
+        /* Form Confirmation Output - TASK 5 */
+        #registrationOutput {
+            display: none;
+            background: hsla(145, 80%, 45%, 0.1);
+            border: 1px solid var(--accent-green);
+            border-radius: 8px;
+            padding: 1.25rem 1.5rem;
+            margin-top: 1.5rem;
+            color: var(--text-primary);
+            animation: scaleIn 0.3s ease-out forwards;
+            grid-column: span 2;
+            line-height: 1.5;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Geolocation Details - TASK 9 */
+        .location-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            align-items: flex-start;
+        }
+
+        .location-display {
+            width: 100%;
+            background: hsla(220, 25%, 8%, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.25rem;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        .location-display.glowing {
+            border-color: var(--accent-cyan);
+            background: hsla(180, 100%, 45%, 0.05);
+            box-shadow: 0 0 15px hsla(180, 100%, 45%, 0.1);
+        }
+
+        .coordinate-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .coordinate-badge {
+            background: hsla(180, 100%, 45%, 0.1);
+            border: 1px solid var(--accent-cyan);
+            color: var(--text-primary);
+            font-family: monospace;
+            font-size: 0.95rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+        }
+
+        /* Media Elements - TASK 7 */
+        .video-wrapper {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background: #000;
+            box-shadow: var(--shadow-main);
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            display: block;
+        }
+
+        .media-status {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            min-height: 24px;
+        }
+
+        /* Fullscreen Image Zoom Modal - TASK 6 (dblclick zoom) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(11, 15, 23, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-out;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 80%;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.8);
+            transform: scale(0.95);
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-caption {
+            position: absolute;
+            bottom: 2rem;
+            color: var(--text-primary);
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+            text-align: center;
+            width: 100%;
+            padding: 0 2rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Footer Section */
+        footer {
+            background: rgba(11, 15, 23, 0.95);
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 0;
+            margin-top: 5rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .footer-logo span {
+            color: var(--accent-cyan);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Status alerts and response markers */
+        .status-msg {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .status-msg.error {
+            color: var(--accent-coral);
+        }
+
+        .status-msg.success {
+            color: var(--accent-green);
+        }
+
+        /* Responsive Layouts */
+        @media (max-width: 992px) {
+            .gallery-table, .gallery-table tbody, .gallery-table tr, .gallery-table td {
+                display: block;
+                width: 100% !important;
+            }
+            
+            .gallery-table {
+                border-spacing: 0;
+                margin: 0;
+            }
+            
+            .gallery-table td {
+                margin-bottom: 2rem;
+            }
+            
+            .gallery-item-card {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+            
+            .form-actions {
+                grid-column: span 1;
+                flex-direction: column;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .main-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .container {
+                padding: 1.5rem 1rem;
+            }
+            
+            .glass-section {
+                padding: 1.5rem;
+            }
+            
+            #welcomeBanner {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <header>
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <span>Civic</span>Wave
+            </a>
+            <nav class="main-nav">
+                <a href="#home">Home</a>
+                <a href="#events">Events</a>
+                <a href="#registration">Register</a>
+                <a href="#feedback">Feedback</a>
+                <a href="#location">Find Location</a>
+                <!-- Link to External Help Centre (Task 2: target="_blank") -->
+                <a href="help.html" target="_blank" class="help-link">Help Centre ↗</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="container">
+        
+        <!-- Welcome Banner Section (Task 3) -->
+        <section id="home" style="margin-bottom: 2rem;">
+            <!-- div element with unique welcomeBanner id (Task 3) -->
+            <div id="welcomeBanner">
+                <h2>Welcome to your Civic Portal!</h2>
+                <p>
+                    Connecting local residents with community activities, public services, and exciting opportunities in our vibrant neighborhood. Explore upcoming gatherings, register online instantly, and join us in shaping a better tomorrow.
+                </p>
+
+                <!-- Highlight class usage for emphasis (Task 3) -->
+                <p style="margin-top: 1rem; font-size: 0.9rem;">
+                    <span class="highlight">Update:</span> All residents receive complimentary parking passes for downtown events.
+                </p>
+            </div>
+        </section>
+
+        <!-- Image Gallery section for Past Community Events (Task 4 & 6) -->
+        <section id="events" class="glass-section">
+            <h2 class="section-title">Community Event Showcase</h2>
+            <p style="margin-bottom: 1.5rem; color: var(--text-secondary);">
+                Explore snippets of popular events in our district. <span class="highlight" style="padding: 0.1rem 0.3rem;">Double-click</span> on any image to trigger high-fidelity immersive view.
+            </p>
+            
+            <div class="gallery-container">
+                <!-- table layout with 2 rows and 3 columns of img tags (Task 4) -->
+                <table class="gallery-table">
+
+                    <tbody>
+                        <!-- Row 1 -->
+                        <tr>
+                            <td>
+                                <div class="gallery-item-card">
+                                    <!-- img with alt, title, and borders using class (Task 4 & Task 6 double click enlarges) -->
+                                    <img src="assets/garden_show.png" alt="Locals sharing fresh garden produce" title="District Garden Harvest Show" class="gallery-img gallery-border-class" ondblclick="zoomImage(this)">
+                                    <div class="event-caption">Garden Harvest Show</div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="gallery-item-card">
+                                    <img src="assets/music_fest.png" alt="Live acoustic concert in local park" title="Parklands Music Festival" class="gallery-img gallery-border-class" ondblclick="zoomImage(this)">
+                                    <div class="event-caption">Civic Music Fest</div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="gallery-item-card">
+                                    <img src="assets/art_expo.png" alt="Art enthusiasts looking at local paintings" title="Neighborhood Modern Art Exhibition" class="gallery-img gallery-border-class" ondblclick="zoomImage(this)">
+                                    <div class="event-caption">District Art Exhibition</div>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- Row 2 -->
+                        <tr>
+                            <td>
+                                <div class="gallery-item-card">
+                                    <img src="assets/food_fair.png" alt="Bustling multicultural food stalls" title="Multicultural Food Fair and Cook-Off" class="gallery-img gallery-border-class" ondblclick="zoomImage(this)">
+                                    <div class="event-caption">Multicultural Food Fair</div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="gallery-item-card">
+                                    <img src="assets/sports_day.png" alt="Runners at the charity race finish line" title="Annual Civic Park 5K Sports Fun Run" class="gallery-img gallery-border-class" ondblclick="zoomImage(this)">
+                                    <div class="event-caption">Charity Sports Fun Run</div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="gallery-item-card">
+                                    <img src="assets/tech_meet.png" alt="Youth learning code in community center" title="Youth Future Coding and Tech Bootcamp" class="gallery-img gallery-border-class" ondblclick="zoomImage(this)">
+                                    <div class="event-caption">Future Coding Bootcamp</div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Event Registration Form (Task 5 & 8) -->
+        <section id="registration" class="glass-section">
+            <h2 class="section-title">Event Registration Portal</h2>
+            
+            <!-- Registration Form -->
+            <form id="eventRegForm" onsubmit="handleRegistrationSubmit(event)">
+                <div class="form-grid">
+                    
+                    <!-- Full Name (autofocus, placeholder, required) -->
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" placeholder="Enter your full name" required autofocus>
+                    </div>
+
+                    <!-- Email Address (email type, placeholder, required) -->
+                    <div class="form-group">
+                        <label for="emailAddr">Email Address *</label>
+                        <input type="email" id="emailAddr" placeholder="name@domain.com" required>
+                    </div>
+
+                    <!-- Mobile Number (Task 6: onblur validation) -->
+                    <div class="form-group">
+                        <label for="phoneNum">
+                            Contact Phone 
+                            <span id="phoneError" class="validation-error" style="display:none;">Invalid Format</span>
+                            <span id="phoneSuccess" class="validation-success" style="display:none;">✓ Valid</span>
+                        </label>
+                        <!-- onblur calls validation function -->
+                        <input type="tel" id="phoneNum" placeholder="10-digit number (e.g. 9876543210)" onblur="validatePhoneNumber(this)">
+                    </div>
+
+                    <!-- Registration Date (date type, required) -->
+                    <div class="form-group">
+                        <label for="regDate">
+                            Preferred Date *
+                            <span id="dateError" class="validation-error" style="display:none;">Invalid Date</span>
+                            <span id="dateSuccess" class="validation-success" style="display:none;">✓ Verified</span>
+                        </label>
+                        <!-- onchange validates date input (allows past dates!) -->
+                        <input type="date" id="regDate" required onchange="validateEventDate(this)">
+                    </div>
+
+                    <!-- Event Type (select type, Task 6: onchange display fee, Task 8: saved in localStorage) -->
+                    <div class="form-group">
+                        <label for="eventType">
+                            Select Event *
+                            <span id="feeDisplay" class="fee-display">Fee: $0.00</span>
+                        </label>
+                        <!-- onchange handles local storage save state & updates fees -->
+                        <select id="eventType" required onchange="handleEventTypeChange(this)">
+                            <option value="" disabled selected>-- Choose an Event --</option>
+                            <option value="garden_show">Garden Harvest Show (Free)</option>
+                            <option value="music_fest">Civic Music Fest ($15.00)</option>
+                            <option value="art_expo">District Art Exhibition ($10.00)</option>
+                            <option value="food_fair">Multicultural Food Fair ($5.00)</option>
+                            <option value="sports_day">Charity Sports Fun Run ($20.00)</option>
+                            <option value="tech_meet">Future Coding Bootcamp (Free)</option>
+                        </select>
+                    </div>
+
+                    <!-- Form Input Preferences Indicator (Task 8) -->
+                    <div class="form-group" style="justify-content: flex-end; align-items: flex-end;">
+                        <span id="prefStatus" style="font-size: 0.8rem; color: var(--accent-purple);"></span>
+                    </div>
+
+                    <!-- Message text area (textarea, Task 6: counts character key events) -->
+                    <div class="form-group full-width">
+                        <label for="feedbackMsg">
+                            Special Inquiries / Additional Notes
+                            <!-- Character Counter -->
+                            <span id="charCounter" class="char-counter">0 / 250 characters</span>
+                        </label>
+                        <textarea id="feedbackMsg" placeholder="Specify food allergies, accessibility needs, or inquiries..." maxlength="250" onkeyup="countFeedbackCharacters(this)"></textarea>
+                    </div>
+
+                    <!-- Output confirmation message (Task 5) -->
+                    <output id="registrationOutput"></output>
+
+                    <!-- Form Action buttons (Task 8 clear button) -->
+                    <div class="form-actions">
+                        <!-- Submit Button with click handler (Task 6) -->
+                        <button type="submit" class="btn-primary" onclick="confirmFormSubmitAttempt()">
+                            Submit Registration
+                        </button>
+                        <!-- Clear Preferences Button (Task 8 clears localStorage and sessionStorage) -->
+                        <button type="button" class="btn-secondary" onclick="clearUserPreferences()">
+                            Clear Preferences
+                        </button>
+                    </div>
+
+                </div>
+            </form>
+        </section>
+
+        <!-- Video Invite section (Task 7) -->
+        <section id="promo-video" class="glass-section">
+            <h2 class="section-title">Event Promo & Overview</h2>
+            <p style="margin-bottom: 2rem; color: var(--text-secondary);">
+                Watch our short, community invitation preview highlighting previous events and city initiatives.
+            </p>
+            
+            <div class="video-wrapper">
+                <!-- Video with source and controls, oncanplay trigger (Task 7) -->
+                <video id="promoPlayer" controls autoplay loop muted oncanplay="displayVideoReadyMessage()" preload="metadata">
+                    <!-- Local community promo MP4 -->
+                    <source src="assets/Impact Events Promo Video (online-video-cutter.com).mp4" type="video/mp4">
+                    Your browser does not support HTML5 video playback.
+                </video>
+            </div>
+            
+            <!-- Video status message indicator (Task 7) -->
+            <div id="videoStatus" class="media-status">
+                ⌛ Loading video media player...
+            </div>
+        </section>
+
+        <!-- Geolocation mapping (Task 9) -->
+        <section id="location" class="glass-section">
+            <h2 class="section-title">Find Nearby Event Locations</h2>
+            <p style="margin-bottom: 1.5rem; color: var(--text-secondary);">
+                Connect to Civic GPS to locate the municipal event halls and community parks nearest to you.
+            </p>
+            
+            <div class="location-panel">
+                <!-- Geolocation trigger button (Task 9) -->
+                <button type="button" class="btn-primary" onclick="locateNearbyEvents()">
+                    🗺️ Find Nearby Events
+                </button>
+                
+                <!-- Geolocation display panel (Task 9) -->
+                <div id="locationDisplay" class="location-display">
+                    <p id="locationText" style="color: var(--text-muted);">Coordinates and local maps will appear here once you click the button.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span>Civic</span>Wave Portal
+            </div>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#events">Events</a>
+                <a href="#registration">Register</a>
+                <a href="#location">Coordinates</a>
+                <a href="help.html" target="_blank">Help Centre</a>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Civic Wave. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Fullscreen Image Zoom Overlay Modal (Task 6) -->
+    <div id="imageModal" class="modal-overlay" onclick="closeImageModal()">
+        <img id="zoomedImg" class="modal-content" src="" alt="Enlarged community event photo">
+        <div id="modalCaptionText" class="modal-caption"></div>
+    </div>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script>
+        // Form states to track modifications for beforeunload logic
+        let isFormModified = false;
+        
+        // Fee configuration mapped to select values (Task 6 change)
+        const eventFees = {
+            'garden_show': '$0.00 (Free Event)',
+            'music_fest': '$15.00 USD',
+            'art_expo': '$10.00 USD',
+            'food_fair': '$5.00 USD',
+            'sports_day': '$20.00 USD',
+            'tech_meet': '$0.00 (Free Event)'
+        };
+
+        // Window load initializer: Load preferences (Task 8) and setup event listeners
+        window.addEventListener('DOMContentLoaded', () => {
+            console.log("---------------- CivicWave Init ----------------");
+            console.log("Portal successfully loaded. Listening for browser events.");
+            
+            // Retrieve and pre-select event preference from localStorage (Task 8)
+            const savedEvent = localStorage.getItem('preferredEventType');
+            if (savedEvent) {
+                const selectElement = document.getElementById('eventType');
+                selectElement.value = savedEvent;
+                console.log(`[Preferences] Retrieved preferred event type: "${savedEvent}"`);
+                
+                // Trigger change behavior to update fees and show pre-select message
+                handleEventTypeChange(selectElement);
+                
+                const prefStatus = document.getElementById('prefStatus');
+                prefStatus.textContent = `★ Preferences Applied: Saved event "${savedEvent}" auto-selected.`;
+            } else {
+                console.log("[Preferences] No previous event preferences found in localStorage.");
+            }
+
+            // Track any keystrokes in inputs to mark the form as modified (Task 7 beforeunload)
+            const inputs = document.querySelectorAll('#eventRegForm input, #eventRegForm select, #eventRegForm textarea');
+            inputs.forEach(element => {
+                element.addEventListener('input', () => {
+                    isFormModified = true;
+                });
+            });
+        });
+
+        // 1. Phone number validator onblur (Task 6)
+        function validatePhoneNumber(input) {
+            console.log(`[Event: Blur] Validating phone number input: "${input.value}"`);
+            const phone = input.value.trim();
+            const errorSpan = document.getElementById('phoneError');
+            const successSpan = document.getElementById('phoneSuccess');
+            
+            if (phone === "") {
+                errorSpan.style.display = 'none';
+                successSpan.style.display = 'none';
+                return;
+            }
+
+            // Simple 10-digit regex format (e.g. 9876543210, 123-456-7890)
+            const phonePattern = /^\d{10}$|^\d{3}-\d{3}-\d{4}$/;
+            if (phonePattern.test(phone)) {
+                errorSpan.style.display = 'none';
+                successSpan.style.display = 'inline';
+                input.style.borderColor = 'var(--accent-green)';
+                console.log("[Validation] Phone number checked: VALID");
+            } else {
+                successSpan.style.display = 'none';
+                errorSpan.style.display = 'inline';
+                input.style.borderColor = 'var(--accent-coral)';
+                console.log("[Validation] Phone number checked: INVALID");
+            }
+        }
+
+        // Date validator onchange (Rejects previous days/past dates)
+        function validateEventDate(input) {
+            console.log(`[Event: Change] Validating registration date: "${input.value}"`);
+            const dateStr = input.value;
+            const errorSpan = document.getElementById('dateError');
+            const successSpan = document.getElementById('dateSuccess');
+            
+            if (dateStr === "") {
+                errorSpan.style.display = 'none';
+                successSpan.style.display = 'none';
+                input.setCustomValidity('');
+                return;
+            }
+
+            // Parse as local date to prevent UTC timezone shifts
+            const dateParts = dateStr.split('-');
+            const year = parseInt(dateParts[0], 10);
+            const month = parseInt(dateParts[1], 10) - 1;
+            const day = parseInt(dateParts[2], 10);
+            const selectedDate = new Date(year, month, day);
+            
+            const today = new Date();
+            today.setHours(0,0,0,0);
+            
+            if (isNaN(selectedDate.getTime())) {
+                successSpan.style.display = 'none';
+                errorSpan.style.display = 'inline';
+                errorSpan.textContent = 'Invalid Format';
+                input.style.borderColor = 'var(--accent-coral)';
+                input.setCustomValidity('Invalid date format');
+                console.log("[Validation] Registration date: INVALID format");
+            } else {
+                if (selectedDate < today) {
+                    // Reject previous days (past dates)
+                    successSpan.style.display = 'none';
+                    errorSpan.style.display = 'inline';
+                    errorSpan.textContent = 'Past dates are not allowed';
+                    input.style.borderColor = 'var(--accent-coral)';
+                    input.setCustomValidity('Past dates are not allowed');
+                    console.log(`[Validation] Registration date "${dateStr}": REJECTED (Past Date)`);
+                } else {
+                    // Accept current or future days
+                    errorSpan.style.display = 'none';
+                    successSpan.style.display = 'inline';
+                    successSpan.textContent = '✓ Verified';
+                    input.style.borderColor = 'var(--accent-green)';
+                    input.setCustomValidity('');
+                    console.log(`[Validation] Registration date "${dateStr}": ACCEPTED (Future/Today)`);
+                }
+            }
+        }
+
+        // 2. Event fee display onchange (Task 6 & Task 8 LocalStorage save)
+        function handleEventTypeChange(select) {
+            const selectedVal = select.value;
+            const feeDisplay = document.getElementById('feeDisplay');
+            console.log(`[Event: Change] Select value modified. Target: "${selectedVal}"`);
+            
+            if (selectedVal in eventFees) {
+                feeDisplay.textContent = `Fee: ${eventFees[selectedVal]}`;
+                // Save selection in localStorage (Task 8)
+                localStorage.setItem('preferredEventType', selectedVal);
+                console.log(`[Preferences] Saved preferred event "${selectedVal}" to localStorage`);
+                
+                // Save interactive session marker in sessionStorage to demonstrate deletion
+                sessionStorage.setItem('activeSessionSelection', selectedVal);
+                
+                const prefStatus = document.getElementById('prefStatus');
+                prefStatus.textContent = `✓ Preferred event saved!`;
+            } else {
+                feeDisplay.textContent = `Fee: $0.00`;
+            }
+        }
+
+        // 3. Submit confirmation click alert (Task 6)
+        function confirmFormSubmitAttempt() {
+            console.log("[Event: Click] Submit Button Clicked.");
+        }
+
+        // 4. Double click image enlargement (Task 6 & Task 4)
+        function zoomImage(imgElement) {
+            console.log(`[Event: DoubleClick] Image triggered zoom. Source: "${imgElement.src}"`);
+            const modal = document.getElementById('imageModal');
+            const zoomedImg = document.getElementById('zoomedImg');
+            const modalCaption = document.getElementById('modalCaptionText');
+            
+            zoomedImg.src = imgElement.src;
+            modalCaption.textContent = imgElement.title + " - " + imgElement.alt;
+            
+            modal.classList.add('active');
+        }
+
+        function closeImageModal() {
+            console.log("[Interaction] Image zoom modal closed.");
+            document.getElementById('imageModal').classList.remove('active');
+        }
+
+        // 5. Textarea keystroke counter (Task 6)
+        function countFeedbackCharacters(textarea) {
+            const currentLen = textarea.value.length;
+            const maxLen = 250;
+            const counterSpan = document.getElementById('charCounter');
+            
+            console.log(`[Event: KeyUp] Keystroke captured in Textarea. Current length: ${currentLen}`);
+            counterSpan.textContent = `${currentLen} / ${maxLen} characters`;
+            
+            if (currentLen >= maxLen - 20) {
+                counterSpan.classList.add('limit-near');
+            } else {
+                counterSpan.classList.remove('limit-near');
+            }
+        }
+
+        // 6. Video ready oncanplay display message (Task 7)
+        function displayVideoReadyMessage() {
+            console.log("[Event: CanPlay] Video media buffer loaded. Ready for playback.");
+            const videoStatus = document.getElementById('videoStatus');
+            videoStatus.innerHTML = `<span>✓ Promo video ready to play!</span>`;
+        }
+
+        // 7. Form beforeunload prompt (Task 7)
+        window.onbeforeunload = function(e) {
+            // Warn if the user has modified input elements without submitting
+            if (isFormModified) {
+                console.log("[System Warning] Form changes are unsaved. Prompting exit confirmation.");
+                const warnMessage = "You have unfinished registration entries. Are you sure you want to leave?";
+                e = e || window.event;
+                if (e) {
+                    e.returnValue = warnMessage;
+                }
+                return warnMessage;
+            }
+        };
+
+        // 8. Form Submit and Output Handling (Task 5)
+        function handleRegistrationSubmit(event) {
+            event.preventDefault(); // Stop page reload
+            console.log("[Form Submission] Form submitted successfully!");
+            
+            // Turn off beforeunload warning since user has submitted
+            isFormModified = false;
+            
+            const fullName = document.getElementById('fullName').value;
+            const emailAddr = document.getElementById('emailAddr').value;
+            const eventVal = document.getElementById('eventType').value;
+            const regDate = document.getElementById('regDate').value;
+            
+            const eventNames = {
+                'garden_show': 'Garden Harvest Show',
+                'music_fest': 'Civic Music Fest',
+                'art_expo': 'District Art Exhibition',
+                'food_fair': 'Multicultural Food Fair',
+                'sports_day': 'Charity Sports Fun Run',
+                'tech_meet': 'Future Coding Bootcamp'
+            };
+
+            const selectedEventName = eventNames[eventVal] || eventVal;
+            const outputElement = document.getElementById('registrationOutput');
+            
+            // Format HTML5 Output Confirmation (Task 5)
+            outputElement.style.display = 'block';
+            outputElement.innerHTML = `
+                <strong>🎉 Registration Confirmed!</strong><br>
+                Thank you, <strong>${fullName}</strong>. You have successfully registered for the 
+                <strong>${selectedEventName}</strong> on <strong>${regDate}</strong>. 
+                A confirmation email has been dispatched to <em>${emailAddr}</em>. We look forward to seeing you there!
+            `;
+            
+            // Scroll smoothly to output
+            outputElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            
+            alert(`🎉 Success! Registration confirmed for ${fullName} to attend ${selectedEventName}.`);
+        }
+
+        // 9. Clear preferences in LocalStorage and SessionStorage (Task 8)
+        function clearUserPreferences() {
+            console.log("[Preferences] Clearing storage data...");
+            
+            // Delete keys from storage
+            localStorage.removeItem('preferredEventType');
+            sessionStorage.removeItem('activeSessionSelection');
+            
+            // Reset dropdown select state
+            const selectElement = document.getElementById('eventType');
+            selectElement.selectedIndex = 0;
+            
+            document.getElementById('feeDisplay').textContent = "Fee: $0.00";
+            
+            const prefStatus = document.getElementById('prefStatus');
+            prefStatus.textContent = "🗑️ All local and session preference cache cleared successfully!";
+            prefStatus.style.color = 'var(--accent-coral)';
+            
+            console.log("[Preferences] localStorage and sessionStorage wiped.");
+        }
+
+        // 10. Geolocation Coordinates mapping (Task 9)
+        function locateNearbyEvents() {
+            console.log("[GPS Request] Fetching current position...");
+            const displayPanel = document.getElementById('locationDisplay');
+            const displayText = document.getElementById('locationText');
+            
+            displayPanel.classList.add('glowing');
+            displayText.innerHTML = "🛰️ Connecting to orbital GPS satellites. Please authorize permission...";
+            
+            // High accuracy options
+            const geoOptions = {
+                enableHighAccuracy: true,
+                timeout: 10000, // 10 seconds
+                maximumAge: 0 // Do not use cached coordinate
+            };
+
+            if (!navigator.geolocation) {
+                console.error("[GPS Error] Geolocation API not supported by this browser.");
+                displayPanel.classList.remove('glowing');
+                displayText.innerHTML = `<span class="status-msg error">❌ Error: Your browser does not support Geolocation services.</span>`;
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                // Success Callback
+                (position) => {
+                    const lat = position.coords.latitude.toFixed(6);
+                    const lon = position.coords.longitude.toFixed(6);
+                    const acc = position.coords.accuracy.toFixed(1);
+                    
+                    console.log(`[GPS Success] Coordinates fetched: Lat: ${lat}, Lon: ${lon} (Accuracy: +/- ${acc}m)`);
+                    
+                    displayPanel.classList.add('glowing');
+                    displayText.innerHTML = `
+                        <span class="status-msg success" style="margin-bottom: 0.5rem; display: block;">✓ Location Verified successfully! Nearby events mapped:</span>
+                        <div class="coordinate-grid">
+                            <div class="coordinate-badge">Latitude: ${lat}°</div>
+                            <div class="coordinate-badge">Longitude: ${lon}°</div>
+                            <div class="coordinate-badge">Precision: ±${acc}m</div>
+                        </div>
+                        <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--accent-cyan);">
+                            📍 Closest Venue: Civic Auditorium and Memorial Park (distance: 1.4 kilometers).
+                        </p>
+                    `;
+                },
+                // Error Callback (Task 9 error handling)
+                (error) => {
+                    console.error(`[GPS Error] Code: ${error.code} | Message: ${error.message}`);
+                    displayPanel.classList.remove('glowing');
+                    
+                    let errorMsg = "Unable to retrieve your location.";
+                    switch(error.code) {
+                        case error.PERMISSION_DENIED:
+                            errorMsg = "Permission Denied: Please enable location services in your browser address bar.";
+                            break;
+                        case error.POSITION_UNAVAILABLE:
+                            errorMsg = "Position Unavailable: GPS satellites are currently shielded or offline.";
+                            break;
+                        case error.TIMEOUT:
+                            errorMsg = "Timeout Error: The connection request timed out before acquiring coordinates.";
+                            break;
+                    }
+                    displayText.innerHTML = `<span class="status-msg error">❌ GPS Service Failure: ${errorMsg}</span>`;
+                },
+                geoOptions
+            );
+        }
+    </script>
+</body>
+</html>
